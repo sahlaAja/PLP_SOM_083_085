@@ -1,4 +1,3 @@
-
 start: statement*
 
 ?statement: var_decl
