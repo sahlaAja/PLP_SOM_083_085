@@ -1,0 +1,44 @@
+
+start: statement*
+
+?statement: var_decl
+          | func_decl
+          | func_call
+          | return_stmt
+
+var_decl: "var" IDENT ":" TYPE "=" expr
+
+func_decl: "func" IDENT "(" param_list? ")" "->" TYPE ":" return_stmt
+
+param_list: param ("," param)*
+param: IDENT ":" TYPE
+
+func_call: "call" IDENT "(" arg_list? ")"
+arg_list: expr ("," expr)*
+
+return_stmt: "return" expr
+
+?expr: expr "+" term  -> add
+     | expr "-" term  -> sub
+     | term
+
+?term: term "*" atom -> mul
+     | term "/" atom -> div
+     | atom
+
+?atom: FLOAT         -> float_lit
+     | INT           -> int_lit
+     | STRING        -> str_lit
+     | IDENT         -> var_ref
+     | "(" expr ")"
+
+TYPE.2: "int" | "float"
+
+FLOAT.2: /\d+\.\d+/
+INT: /\d+/
+STRING: /"[^"]*"/
+IDENT: /[a-zA-Z_][a-zA-Z0-9_]*/
+
+%import common.WS
+%ignore WS
+%ignore /#[^\n]*/
