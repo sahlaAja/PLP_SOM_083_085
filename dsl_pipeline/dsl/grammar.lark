@@ -1,0 +1,29 @@
+start: check_statement+
+
+check_statement: "CHECK" "FUNCTION" QUALIFIED_NAME requirement+ "END"
+
+?requirement: param_type_rule
+           | operator_rule
+           | call_args_rule
+           | numeric_op_rule
+           | return_type_rule
+
+param_type_rule: "REQUIRE" "PARAM" QUALIFIED_NAME "TYPE" NUM_TYPE
+
+operator_rule: "REQUIRE" "OPERATOR" OPERATOR
+
+call_args_rule: "REQUIRE" "CALL_ARGS" "NUMERIC_COMPATIBLE"
+
+numeric_op_rule: "REQUIRE" "NUMERIC_OP"
+
+return_type_rule: "REQUIRE" "RETURN" "TYPE" NUM_TYPE
+
+NUM_TYPE.2: "int" | "float"
+
+QUALIFIED_NAME: /[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)?/
+
+OPERATOR: "*" | "+" | "-" | "/"
+
+%import common.WS
+%ignore WS
+%ignore /#[^\n]*/
