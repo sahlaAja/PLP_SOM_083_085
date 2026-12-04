@@ -1,0 +1,24 @@
+CHECK FUNCTION Product.__init__
+    REQUIRE PARAM product_id TYPE int
+    REQUIRE PARAM price TYPE float
+    REQUIRE CALL_ARGS NUMERIC_COMPATIBLE
+END
+
+CHECK FUNCTION Order.apply_discount
+    REQUIRE PARAM percentage TYPE float
+    REQUIRE OPERATOR *
+    REQUIRE RETURN TYPE float
+END
+
+CHECK FUNCTION Order.calculate_tax
+    REQUIRE PARAM tax_rate TYPE float
+    REQUIRE OPERATOR *
+    REQUIRE CALL_ARGS NUMERIC_COMPATIBLE
+    REQUIRE RETURN TYPE float
+END
+
+CHECK FUNCTION calculate_bulk_price
+    REQUIRE PARAM discount TYPE float
+    REQUIRE NUMERIC_OP
+    REQUIRE RETURN TYPE float
+END
